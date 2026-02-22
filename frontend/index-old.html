@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISL Translator App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f0f2f5, #e0f7fa);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #00796b;
+      color: white;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 800px;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      background-color: #009688;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 80%;
+      max-width: 500px;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    video {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+    #status, #outputText {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+    footer {
+      margin-top: auto;
+      background-color: #004d40;
+      color: white;
+      width: 100%;
+      padding: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>🤖 Indian Sign Language (ISL) Translator</header>
+  <main>
+    <h2>🎤 Speak or 📝 Type a Sentence</h2>
+
+    <div>
+      <button onclick="startListening()">🎙️ Start Listening</button>
+      <button onclick="stopListening()">⏹️ Stop Listening</button>
+    </div>
+
+    <div id="status">Status: Idle</div>
+    <div id="outputText">Text will appear here...</div>
+
+    <video id="videoPlayer" autoplay muted playsinline controls></video>
+
+    <div>
+      <input type="text" id="manualInput" placeholder="Type your sentence here...">
+      <button onclick="handleManualInput()">🔍 Translate</button>
+    </div>
+  </main>
+  <footer>
+    Made with ❤️ for the Deaf Community by Team ISL
+  </footer>
+
+  <script src="isl-mapping.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

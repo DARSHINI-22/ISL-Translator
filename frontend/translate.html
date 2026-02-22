@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Translate | ISL Translator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="translate.html" class="active">Translate</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <main class="content">
+    <h1>ISL Translation Tool</h1>
+    <p>🎤 Speak or 📝 Type a sentence to translate into Indian Sign Language</p>
+
+    <div class="controls">
+        <select id="languageSelect">
+  <option value="en-IN" selected>English</option>
+  <option value="hi-IN">Hindi (हिंदी)</option>
+  <option value="ta-IN">Tamil (தமிழ்)</option>
+  <option value="te-IN">Telugu (తెలుగు)</option>
+</select>
+      <button id="startBtn" onclick="startListening()">🎙️ Start Listening</button>
+      <button id="stopBtn" onclick="stopListening()">⏹️ Stop Listening</button>
+    </div>
+
+    <p id="status">🎤 Click "Start Listening" to begin</p>
+<p id="outputText"></p>
+<video id="videoPlayer" controls autoplay width="400"></video>
+
+    <div class="manual-input">
+      <input type="text" id="manualInput" placeholder="Type your sentence here...">
+      <button onclick="handleManualInput()">🔍 Translate</button>
+    </div>
+    <ul id="suggestions" class="suggestions-list"></ul>
+  </main>
+
+  <footer>
+    <p>© 2025 Team ISL | Bridging communication with technology 💙</p>
+  </footer>
+
+  <script src="isl-mapping.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ISL Video Gallery</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 2rem;
+      background-color: #f5f5f5;
+    }
+
+    h1 {
+      color: #004b63;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .video-card {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .video-title {
+      margin-top: 0.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+    <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="translate.html" class="active">Translate</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+    </ul>
+  </nav>
+  <h1>🎬 ISL Video Gallery</h1>
+  <p>Explore all supported Indian Sign Language phrases:</p>
+  <div class="video-grid" id="videoGrid"></div>
+
+  <script src="isl-mapping.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const videoGrid = document.getElementById("videoGrid");
+
+      try {
+        Object.entries(islMapping).forEach(([sentence, path]) => {
+          const card = document.createElement("div");
+          card.className = "video-card";
+
+          const video = document.createElement("video");
+          video.src = path;
+          video.controls = true;
+
+          const title = document.createElement("div");
+          title.className = "video-title";
+          title.textContent = sentence;
+
+          card.appendChild(video);
+          card.appendChild(title);
+          videoGrid.appendChild(card);
+        });
+      } catch (err) {
+        videoGrid.innerHTML = `<p style="color:red;">❌ Failed to load ISL video mapping.</p>`;
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
